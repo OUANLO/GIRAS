@@ -1,0 +1,249 @@
+/* GIRAS - Styles CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+    min-height: 100vh;
+}
+
+.login-bg {
+    background: linear-gradient(135deg, #0D2137 0%, #1E3A5F 50%, #0066B3 100%);
+    min-height: 100vh;
+}
+
+/* Animation message flash */
+.flash-message {
+    animation: scroll-left 25s linear infinite;
+}
+
+@keyframes scroll-left {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* Sidebar */
+.sidebar-btn {
+    transition: all 0.3s ease;
+}
+
+.sidebar-btn:hover {
+    transform: translateX(5px);
+    background: linear-gradient(90deg, #0066B3 0%, #004A82 100%);
+}
+
+.sidebar-btn.active {
+    background: linear-gradient(90deg, #0066B3 0%, #004A82 100%);
+    border-left: 4px solid #F7941D;
+}
+
+/* Cards */
+.card-hover {
+    transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 102, 179, 0.15);
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid rgba(0, 102, 179, 0.1);
+}
+
+/* Progress bars */
+.progress-bar {
+    transition: width 1s ease-in-out;
+}
+
+/* Tables */
+.table-container {
+    overflow-x: auto;
+}
+
+.table-container table {
+    font-size: 12px;
+}
+
+.table-container th,
+.table-container td {
+    white-space: nowrap;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 10px 12px;
+}
+
+/* Modal */
+.modal-overlay {
+    backdrop-filter: blur(5px);
+}
+
+/* Menu */
+.menu-item {
+    position: relative;
+}
+
+.menu-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 3px;
+    background: #F7941D;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.menu-item:hover::after,
+.menu-item.active::after {
+    width: 100%;
+}
+
+/* Form elements */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #0066B3;
+    box-shadow: 0 0 0 3px rgba(0, 102, 179, 0.1);
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(135deg, #0066B3 0%, #004A82 100%);
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 102, 179, 0.3);
+}
+
+/* Filter row */
+.filter-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.filter-row select,
+.filter-row input {
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #0066B3;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #004A82;
+}
+
+/* Risk matrix */
+.risk-matrix {
+    display: grid;
+    gap: 4px;
+}
+
+.risk-cell {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 6px;
+    font-size: 10px;
+    overflow: auto;
+    border-radius: 6px;
+    min-height: 80px;
+}
+
+.risk-cell-code {
+    background: rgba(255,255,255,0.9);
+    padding: 2px 4px;
+    border-radius: 3px;
+    margin: 1px;
+    cursor: pointer;
+    font-size: 9px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.risk-cell-code:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease forwards;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.slide-in {
+    animation: slideIn 0.3s ease forwards;
+}
+
+/* Loading spinner */
+.spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .filter-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .filter-row select,
+    .filter-row input {
+        width: 100%;
+    }
+}
+
+/* Print styles */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    
+    body {
+        background: white;
+    }
+}

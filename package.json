@@ -1,0 +1,12 @@
+{
+  "name": "giras-cnam",
+  "version": "1.0.0",
+  "description": "GIRAS - Plateforme de Gestion Intégrée des Risques et des Activités Stratégiques de la CNAM",
+  "scripts": {
+    "start": "npx serve .",
+    "build": "echo 'Static site - no build needed'"
+  },
+  "keywords": ["giras", "cnam", "risques", "gestion"],
+  "author": "CNAM Côte d'Ivoire",
+  "license": "MIT"
+}
